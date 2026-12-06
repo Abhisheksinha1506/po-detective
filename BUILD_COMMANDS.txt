@@ -1,0 +1,2 @@
+lint: for f in prototype/js/data/*.js prototype/js/engine/*.js prototype/js/main.js prototype/tests/*.js; do node --check "$f" || exit 1; done
+smoke: node prototype/tests/smoke.js

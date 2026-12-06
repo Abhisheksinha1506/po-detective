@@ -1,0 +1,1 @@
+A faithful browser tribute to the PO Detective hotel-room demo. Explore a murder scene across four rooms using staged monologue inspections, scent-vision, clue connections, and five evidence chains — all text transcribed from the original design docs.
