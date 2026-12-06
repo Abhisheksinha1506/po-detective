@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PO Detective — Hotel Room Demo</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="topbar">
+  <div class="brand">PO&nbsp;DETECTIVE <span class="case">— Case: The Hotel Room, Paris</span></div>
+  <div class="top-actions">
+    <button id="btn-scent" class="tb-btn" title="Toggle Scent-Vision [V]">Scent-Vision: <b>OFF</b></button>
+    <button id="btn-mute" class="tb-btn" title="Mute audio">🔊</button>
+    <button id="btn-notebook" class="tb-btn" title="Deduction board [N]">Notebook</button>
+    <button id="btn-exit" class="tb-btn danger" title="Leave the hotel room">Exit Room</button>
+    <button id="btn-restart" class="tb-btn" title="Restart demo">↺</button>
+  </div>
+</header>
+
+<main id="layout">
+  <!-- ============ LEFT: room scene ============ -->
+  <section id="scene-wrap">
+    <div id="room-nav">
+      <button class="nav-btn" id="nav-prev">◄ Prev Room</button>
+      <span id="room-title">Salon</span>
+      <button class="nav-btn" id="nav-next">Next Room ►</button>
+    </div>
+
+    <div id="scene" class="room-salon">
+      <!-- hotspots are injected here by main.js -->
+
+      <!-- ======== ENTRANCE ======== -->
+      <svg class="scene-svg" data-room="entrance" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="g-ent" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0a0d16"/><stop offset="1" stop-color="#141a2a"/>
+          </linearGradient>
+          <radialGradient id="moon" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#e8e4d8" stop-opacity="0.9"/><stop offset="1" stop-color="#e8e4d8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="800" height="500" fill="url(#g-ent)"/>
+        <rect x="330" y="60" width="140" height="220" rx="4" fill="#1d2436" stroke="#0b0e18" stroke-width="3"/>
+        <circle cx="600" cy="110" r="46" fill="url(#moon)"/>
+        <circle cx="600" cy="110" r="26" fill="#d9d4c4" opacity="0.85"/>
+        <rect x="80" y="330" width="180" height="14" rx="4" fill="#232b40"/>
+        <rect x="100" y="344" width="10" height="90" fill="#1a2133"/><rect x="230" y="344" width="10" height="90" fill="#1a2133"/>
+        <path d="M620 430 q10 -60 30 -80 l14 0 q-14 30 -18 80 z" fill="#2a2138"/>
+        <rect x="660" y="350" width="60" height="80" rx="6" fill="#1c2438"/>
+        <rect x="0" y="440" width="800" height="60" fill="#0d1120"/>
+        <ellipse cx="400" cy="455" rx="200" ry="10" fill="#000" opacity="0.4"/>
+      </svg>
+
+      <!-- ======== SALON ======== -->
+      <svg class="scene-svg" data-room="salon" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="g-sal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0b0e17"/><stop offset="1" stop-color="#161c2e"/>
+          </linearGradient>
+          <radialGradient id="moon2" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#e8e4d8" stop-opacity="0.8"/><stop offset="1" stop-color="#e8e4d8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="800" height="500" fill="url(#g-sal)"/>
+        <rect x="60" y="70" width="150" height="200" rx="4" fill="#1e2740" stroke="#0b0e18" stroke-width="3"/>
+        <line x1="135" y1="70" x2="135" y2="270" stroke="#0b0e18" stroke-width="3"/>
+        <rect x="600" y="80" width="170" height="16" rx="4" fill="#242e4a"/>
+        <rect x="620" y="96" width="14" height="120" fill="#1a2133"/><rect x="736" y="96" width="14" height="120" fill="#1a2133"/>
+        <g fill="#232c46">
+          <rect x="240" y="300" width="320" height="16" rx="6"/>
+          <rect x="262" y="316" width="12" height="110" fill="#1a2133"/>
+          <rect x="526" y="316" width="12" height="110" fill="#1a2133"/>
+        </g>
+        <g fill="#1f2942">
+          <rect x="210" y="230" width="60" height="70" rx="8"/>
+          <rect x="530" y="230" width="60" height="70" rx="8"/>
+        </g>
+        <ellipse cx="540" cy="292" rx="70" ry="10" fill="#3a1520" opacity="0.8"/>
+        <ellipse cx="540" cy="288" rx="46" ry="6" fill="#571f2e" opacity="0.7"/>
+        <circle cx="700" cy="120" r="40" fill="url(#moon2)"/>
+        <circle cx="700" cy="120" r="22" fill="#d9d4c4" opacity="0.8"/>
+        <rect x="0" y="440" width="800" height="60" fill="#0d1120"/>
+        <ellipse cx="400" cy="455" rx="220" ry="10" fill="#000" opacity="0.4"/>
+      </svg>
+
+      <!-- ======== BEDROOM ======== -->
+      <svg class="scene-svg" data-room="bedroom" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="g-bed" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0a0d15"/><stop offset="1" stop-color="#141a29"/>
+          </linearGradient>
+          <radialGradient id="moon3" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#e8e4d8" stop-opacity="0.85"/><stop offset="1" stop-color="#e8e4d8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="800" height="500" fill="url(#g-bed)"/>
+        <rect x="90" y="80" width="130" height="190" rx="4" fill="#1d2540" stroke="#0b0e18" stroke-width="3"/>
+        <line x1="155" y1="80" x2="155" y2="270" stroke="#0b0e18" stroke-width="3"/>
+        <circle cx="640" cy="140" r="44" fill="url(#moon3)"/>
+        <circle cx="640" cy="140" r="24" fill="#d9d4c4" opacity="0.85"/>
+        <g>
+          <rect x="300" y="300" width="330" height="46" rx="8" fill="#2a2340"/>
+          <rect x="300" y="270" width="330" height="34" rx="8" fill="#332a4d"/>
+          <rect x="315" y="262" width="80" height="22" rx="9" fill="#3d3460"/>
+          <rect x="300" y="346" width="14" height="100" fill="#1a1626"/>
+          <rect x="616" y="346" width="14" height="100" fill="#1a1626"/>
+        </g>
+        <g>
+          <rect x="660" y="140" width="110" height="260" rx="4" fill="#241d38" stroke="#0b0e18" stroke-width="3"/>
+          <line x1="715" y1="140" x2="715" y2="400" stroke="#0b0e18" stroke-width="3"/>
+          <path d="M680 160 q8 40 0 80 M750 170 q-8 40 0 80" stroke="#3a2f55" stroke-width="6" fill="none"/>
+        </g>
+        <ellipse cx="250" cy="420" rx="90" ry="16" fill="#4a0f1c" opacity="0.55"/>
+        <ellipse cx="250" cy="416" rx="55" ry="9" fill="#6b1424" opacity="0.5"/>
+        <rect x="0" y="440" width="800" height="60" fill="#0d1120"/>
+      </svg>
+
+      <!-- ======== BATHROOM ======== -->
+      <svg class="scene-svg" data-room="bathroom" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="g-bath" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0a0f16"/><stop offset="1" stop-color="#101826"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="500" fill="url(#g-bath)"/>
+        <rect x="120" y="90" width="110" height="140" rx="6" fill="#22304a" stroke="#0b0e18" stroke-width="3"/>
+        <rect x="140" y="110" width="70" height="100" rx="4" fill="#31435f" opacity="0.7"/>
+        <rect x="60" y="330" width="26" height="120" fill="#1c2739"/>
+        <ellipse cx="73" cy="322" rx="52" ry="16" fill="#2c3c5c"/>
+        <ellipse cx="73" cy="318" rx="40" ry="10" fill="#3a4f74"/>
+        <g>
+          <rect x="330" y="330" width="300" height="60" rx="26" fill="#26334e"/>
+          <rect x="350" y="318" width="260" height="18" rx="9" fill="#31435f"/>
+          <rect x="360" y="390" width="16" height="60" fill="#1a2133"/>
+          <rect x="594" y="390" width="16" height="60" fill="#1a2133"/>
+          <path d="M330 350 q-30 10 -30 40" stroke="#31435f" stroke-width="10" fill="none"/>
+        </g>
+        <g>
+          <rect x="600" y="120" width="14" height="200" fill="#31435f"/>
+          <path d="M607 130 q-40 20 -40 80 l0 20" stroke="#3a4f74" stroke-width="8" fill="none"/>
+          <rect x="560" y="300" width="90" height="16" rx="6" fill="#26334e"/>
+          <path d="M600 316 q-8 40 4 70 l14 0 q-10 -34 -2 -70 z" fill="#e8e4d8" opacity="0.75"/>
+        </g>
+        <ellipse cx="430" cy="430" rx="110" ry="14" fill="#4a0f1c" opacity="0.5"/>
+        <rect x="0" y="440" width="800" height="60" fill="#0b101c"/>
+      </svg>
+
+      <!-- hotspot layer -->
+      <div id="hotspots"></div>
+      <!-- interaction prompt -->
+      <div id="prompt" class="hidden"></div>
+    </div>
+
+    <!-- bottom hint bar -->
+    <div id="hintbar">
+      <span><b>Space / Click</b> inspect &nbsp;·&nbsp; <b>Tab / →</b> cycle clues &nbsp;·&nbsp; <b>V</b> Scent-Vision &nbsp;·&nbsp; <b>H</b> scent sample &nbsp;·&nbsp; <b>N</b> notebook &nbsp;·&nbsp; <b>Esc</b> leave room</div>
+    </div>
+  </section>
+
+  <!-- ============ RIGHT: monologue panel ============ -->
+  <aside id="monologue">
+    <div id="mono-stage">—</div>
+    <div id="mono-text"></div>
+    <div id="mono-cursor" class="hidden">▌</div>
+    <div id="mono-actions"></div>
+    <div id="mono-queue" class="hidden"></div>
+  </aside>
+</main>
+
+<!-- ============ status strip ============ -->
+<footer id="statusbar">
+  <span id="st-room">Room: Salon</span>
+  <span id="st-scents">Scents: none</span>
+  <span id="st-progress">Clues: 0 / 0</span>
+  <span id="st-chains">Chains: 0 / 5</span>
+</footer>
+
+<!-- ============ notebook overlay ============ -->
+<div id="notebook" class="overlay hidden">
+  <div class="panel">
+    <div class="panel-head"><h2>Deduction Board</h2><button class="tb-btn" id="nb-close">Close [N]</button></div>
+    <div class="panel-body" id="nb-body"></div>
+  </div>
+</div>
+
+<!-- ============ ending overlay ============ -->
+<div id="ending" class="overlay hidden">
+  <div class="panel ending-panel">
+    <div id="end-stage"></div>
+    <h2 id="end-title"></h2>
+    <p id="end-text"></p>
+    <div id="end-chains"></div>
+    <p id="end-stats"></p>
+    <button class="tb-btn" id="end-restart">Replay Investigation</button>
+  </div>
+</div>
+
+<script src="js/data/clues.js"></script>
+<script src="js/engine/state.js"></script>
+<script src="js/engine/monologue.js"></script>
+<script src="js/engine/chains.js"></script>
+<script src="js/engine/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
