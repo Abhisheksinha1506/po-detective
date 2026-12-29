@@ -2,8 +2,29 @@
 
 A faithful browser tribute to the PO Detective hotel-room investigation demo — an unreleased 2011 detective game project starring PO, a private detective with synaesthesia who sees scents and hears colors.
 
-
 ![po-detective Architecture](docs/architecture.svg)
+
+<details>
+<summary>Technical Architecture &amp; Audit Flowchart (Mermaid)</summary>
+
+```mermaid
+flowchart TB
+    subgraph Entry["1. Entry & Interface (HTML/CSS)"]
+        UI["clues.js, main.js"]
+    end
+    subgraph Core["2. Audited Code Modules"]
+        Logic["roomClues, roomAuto, enqueue, pumpQueue"]
+    end
+    subgraph Data["3. State, Assets & Integrations"]
+        Store["Local Runtime"]
+        Audit["[AUDIT] No CI/CD workflow (.github/workflows)"]
+    end
+    UI -->|"Invokes / Events"| Logic
+    Logic -->|"Reads / Writes"| Store
+    Logic -.->|"Audit Finding"| Audit
+```
+
+</details>
 
 ## Overview
 
