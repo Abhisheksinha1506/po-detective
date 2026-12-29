@@ -2,6 +2,9 @@
 
 A faithful browser tribute to the PO Detective hotel-room investigation demo — an unreleased 2011 detective game project starring PO, a private detective with synaesthesia who sees scents and hears colors.
 
+
+![po-detective Architecture](docs/architecture.svg)
+
 ## Overview
 
 The source archive contains five detailed design documents: a character profile, the Investigation Mechanics proposal, the Clue Tree document, a full walkthrough, and a walkthrough delta summary. A soundbank XML is the only surviving "source code." The design docs specify the entire demo — 26 clues across four rooms of a Paris hotel, staged internal monologue, scent-vision, five evidence chains, and three endings — with verbatim monologue text for every clue.
